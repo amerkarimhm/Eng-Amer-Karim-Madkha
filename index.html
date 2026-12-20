@@ -56,7 +56,7 @@ nav.mainnav a:hover,nav.mainnav a:focus{color:var(--ink);background:#1d2a2f}
 .tank .water{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,#3fa9be,#1f6d7c);transition:height .8s ease}
 .tank .wave{position:absolute;left:0;right:0;top:-6px;height:12px;background:radial-gradient(60% 100% at 50% 50%,rgba(255,255,255,.4),transparent 70%);animation:slosh 3.4s linear infinite}
 @keyframes slosh{0%{transform:translateX(0)}50%{transform:translateX(12%)}100%{transform:translateX(0)}}
-.tank .lvl{position:absolute;top:6px;left:6px;font-size:.7rem;color:#dff2f7;z-index:3;background:rgba(9,17,20,.55);border-radius:6px;padding:0 5px}
+.tank .lvl{position:absolute;top:6px;left:6px;direction:ltr;font-size:.7rem;color:#dff2f7;z-index:3;background:rgba(9,17,20,.55);border-radius:6px;padding:0 5px}
 .pump{position:absolute;left:41%;bottom:54px;width:34%;height:112px}
 .pump .base{position:absolute;bottom:0;left:0;right:0;height:12px;border-radius:3px;background:linear-gradient(180deg,#2c434b,#1b2b31)}
 .pump .volute{position:absolute;bottom:12px;left:0;width:46%;height:78px;border-radius:50% 50% 44% 44%;background:radial-gradient(circle at 40% 34%,#3e6470,#22404a 72%);border:2px solid #4e7c88}
@@ -66,9 +66,9 @@ nav.mainnav a:hover,nav.mainnav a:focus{color:var(--ink);background:#1d2a2f}
 @keyframes spin{to{transform:rotate(360deg)}}
 .pump .gauge{position:absolute;bottom:92px;left:6%;width:32px;height:32px;border-radius:50%;border:2px solid #5d8b96;background:#0f1c20;z-index:4}
 .pump .needle{position:absolute;left:50%;bottom:50%;width:2px;height:11px;background:#ffcf7a;transform-origin:bottom center;transform:rotate(-20deg);transition:transform .6s ease}
-.pump .lbl{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font-size:.66rem;color:#8fb0b7}
+.pump .lbl{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:.68rem;color:#9dbcc3}
 .suction{position:absolute;left:27%;bottom:96px;width:14%;height:11px;background:linear-gradient(180deg,#4e7c88,#2f545e);border-radius:2px}
-.riser{position:absolute;left:46%;bottom:132px;width:12px;height:120px;background:linear-gradient(90deg,#4e7c88,#2f545e);border-radius:2px;transition:height .8s ease;z-index:3}
+.riser{position:absolute;left:46%;bottom:132px;width:12px;height:214px;background:linear-gradient(90deg,#4e7c88,#2f545e);border-radius:2px;z-index:3}
 .riser .valve{position:absolute;left:-7px;bottom:36%;width:26px;height:8px;border-radius:4px;background:#5d8b96}
 .riser .valve:after{content:"";position:absolute;left:8px;top:-6px;width:10px;height:10px;border-radius:50%;border:2px solid #7fb3bf}
 .riser .mouth{position:absolute;left:-5px;top:-8px;width:22px;height:8px;border-radius:3px;background:#5d8b96}
@@ -182,10 +182,8 @@ footer a{color:var(--ac)}
         <div class="water" id="tankWater" style="height:62%"><div class="wave"></div></div>
       </div>
       <div class="suction"></div>
-      <div class="riser" id="riser" style="height:120px">
+      <div class="riser" id="riser">
         <div class="valve"></div>
-        <div class="mouth"></div>
-        <div class="jet" id="jet"></div>
       </div>
       <div class="flowdot" style="animation-delay:.9s"></div>
       <div class="flowdot" style="animation-delay:2s"></div>
@@ -430,9 +428,7 @@ footer a{color:var(--ac)}
     var w=warn(r,s);
     if(w){$("warnBox").hidden=false;$("warnBox").textContent=w;}else{$("warnBox").hidden=true;$("warnBox").textContent="";}
 
-    var rise=Math.max(55,Math.min(168,42+r.TDH*2.6));
-    $("riser").style.height=rise+"px";
-    $("jet").style.height=Math.max(8,Math.min(46,s.q*1.6))+"px";
+    $("riser").style.opacity=Math.max(.55,Math.min(1,0.55+r.TDH/90));
     $("needle").style.transform="rotate("+(-70+Math.min(140,r.TDH*2.1))+"deg)";
     $("sceneTag").textContent="TDH "+fmt(r.TDH,1)+" م";
     var lvl=Math.max(22,Math.min(88,100-(r.TDH*0.9)));
