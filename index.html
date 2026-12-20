@@ -414,7 +414,7 @@ footer a{color:var(--ac)}
     $("elbVal").textContent=fmt(s.elb,0);
     $("vlvVal").textContent=fmt(s.vlv,0);
 
-    $("tdhOut").textContent=fmt(r.TDH,1);
+    $("tdhOut").textContent=fmt(r.TDH,2);
     $("typeOut").textContent=r.type;
     $("motorOut").textContent=fmt(r.motor,2)+" ك.و";
     $("motorSub").textContent="المطلوب "+fmt(r.Pm,2)+" ك.و قبل التقريب";
@@ -437,7 +437,7 @@ footer a{color:var(--ac)}
 
     $("riser").style.opacity=Math.max(.55,Math.min(1,0.55+r.TDH/90));
     $("needle").style.transform="rotate("+(-70+Math.min(140,r.TDH*2.1))+"deg)";
-    $("sceneTag").textContent="TDH "+fmt(r.TDH,1)+" م";
+    $("sceneTag").textContent="TDH "+fmt(r.TDH,2)+" م";
     var lvl=Math.max(22,Math.min(88,100-(r.TDH*0.9)));
     $("tankWater").style.height=lvl+"%";
     $("tankLvl").textContent=fmt(lvl,0)+"٪";
