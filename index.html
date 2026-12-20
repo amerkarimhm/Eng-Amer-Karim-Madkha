@@ -61,17 +61,22 @@ nav.mainnav a:hover,nav.mainnav a:focus{color:var(--ink);background:#1d2a2f}
 .pump .base{position:absolute;bottom:0;left:0;right:0;height:12px;border-radius:3px;background:linear-gradient(180deg,#2c434b,#1b2b31)}
 .pump .volute{position:absolute;bottom:12px;left:0;width:46%;height:78px;border-radius:50% 50% 44% 44%;background:radial-gradient(circle at 40% 34%,#3e6470,#22404a 72%);border:2px solid #4e7c88}
 .pump .eye{position:absolute;bottom:38px;left:16%;width:26%;height:30px;border-radius:50%;background:radial-gradient(circle,#0d1619 52%,#2f545e 53%)}
-.pump .motor{position:absolute;bottom:12px;right:0;width:48%;height:56px;border-radius:9px;background:linear-gradient(180deg,#39545d,#223a42);border:1px solid #4e7c88}
-.pump .fan{position:absolute;bottom:24px;right:8%;width:26%;height:32px;border-radius:50%;border:2px dashed #6f9aa5;animation:spin 1.6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+.pump .motor{position:absolute;bottom:12px;right:0;width:48%;height:56px;border-radius:8px;background:linear-gradient(180deg,#42656f,#24404a);border:1px solid #5b8b96;overflow:hidden}
+.pump .motor:before{content:"";position:absolute;left:5px;right:5px;top:5px;bottom:5px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 2px,transparent 2px 8px);border-radius:4px}
+.pump .motor .hub{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#9ec6d0,#40646e 72%);border:2px solid #6f9aa5;z-index:2}
+.pump .motor .term{position:absolute;top:-5px;left:26%;width:20px;height:7px;border-radius:2px;background:#5d8b96}
+.pump .coupling{position:absolute;bottom:36px;left:45%;width:6%;height:12px;background:linear-gradient(180deg,#9ec6d0,#4d7681);border-radius:2px}
+.pump .fan{display:none}
 .pump .gauge{position:absolute;bottom:92px;left:6%;width:32px;height:32px;border-radius:50%;border:2px solid #5d8b96;background:#0f1c20;z-index:4}
 .pump .needle{position:absolute;left:50%;bottom:50%;width:2px;height:11px;background:#ffcf7a;transform-origin:bottom center;transform:rotate(-20deg);transition:transform .6s ease}
 .pump .lbl{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:.68rem;color:#9dbcc3}
 .suction{position:absolute;left:27%;bottom:96px;width:14%;height:11px;background:linear-gradient(180deg,#4e7c88,#2f545e);border-radius:2px}
-.riser{position:absolute;left:46%;bottom:132px;width:12px;height:214px;background:linear-gradient(90deg,#4e7c88,#2f545e);border-radius:2px;z-index:3}
+.riser{position:absolute;left:46%;bottom:132px;width:12px;height:138px;background:linear-gradient(90deg,#4e7c88,#2f545e);border-radius:2px;z-index:3}
 .riser .valve{position:absolute;left:-7px;bottom:36%;width:26px;height:8px;border-radius:4px;background:#5d8b96}
 .riser .valve:after{content:"";position:absolute;left:8px;top:-6px;width:10px;height:10px;border-radius:50%;border:2px solid #7fb3bf}
-.riser .mouth{position:absolute;left:-5px;top:-8px;width:22px;height:8px;border-radius:3px;background:#5d8b96}
+.riser .flange{position:absolute;left:-6px;top:-9px;width:24px;height:9px;border-radius:3px;background:linear-gradient(180deg,#6f9aa5,#3f6672);border:1px solid #7fb3bf}
+.riser .up{position:absolute;left:4px;top:-52px;width:4px;height:42px;background:repeating-linear-gradient(180deg,#5d8b96 0 7px,rgba(93,139,150,0) 7px 14px);opacity:.5}
+.riser .arrow{position:absolute;left:-1px;top:-62px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:9px solid rgba(127,179,191,.65)}
 .riser .jet{position:absolute;left:2px;top:-6px;width:8px;height:0;background:linear-gradient(180deg,rgba(143,227,242,.85),rgba(143,227,242,.05));border-radius:3px;transition:height .8s ease}
 @keyframes rise{0%{bottom:140px;opacity:0}12%{opacity:1}88%{opacity:1}100%{bottom:280px;opacity:0}}
 .flowdot{position:absolute;left:47.3%;width:6px;height:6px;border-radius:50%;background:#8fe3f2;box-shadow:0 0 8px #4fc3d9;animation:rise 2.8s linear infinite}
@@ -184,6 +189,9 @@ footer a{color:var(--ac)}
       <div class="suction"></div>
       <div class="riser" id="riser">
         <div class="valve"></div>
+        <div class="flange"></div>
+        <div class="up"></div>
+        <div class="arrow"></div>
       </div>
       <div class="flowdot" style="animation-delay:.9s"></div>
       <div class="flowdot" style="animation-delay:2s"></div>
@@ -191,7 +199,8 @@ footer a{color:var(--ac)}
         <div class="base"></div>
         <div class="volute"></div>
         <div class="eye"></div>
-        <div class="motor"></div>
+        <div class="motor"><div class="term"></div><div class="hub"></div></div>
+        <div class="coupling"></div>
         <div class="fan"></div>
         <div class="gauge"><div class="needle" id="needle" style="transform:rotate(-20deg)"></div></div>
         <div class="lbl">مضخة طرد مركزي</div>
